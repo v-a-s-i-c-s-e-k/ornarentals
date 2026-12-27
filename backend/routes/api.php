@@ -27,6 +27,11 @@ Route::get('/v1/plants', [
     'getPlants',
 ]);
 
+Route::get('/v1/plants/{plant}', [
+    PlantController::class,
+    'getPlant',
+]);
+
 Route::post('/v1/plants', [
     PlantController::class,
     'createPlant',

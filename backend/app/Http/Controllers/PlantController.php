@@ -18,6 +18,13 @@ class PlantController extends Controller
         return response()->json($plants);
     }
 
+    public function getPlant(Plant $plant): JsonResponse
+    {
+        abort_unless($plant->is_active, 404);
+
+        return response()->json($plant->load('category'));
+    }
+
     public function createPlant(Request $request): JsonResponse
     {
         $data = $request->validate([
