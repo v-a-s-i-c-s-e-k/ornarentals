@@ -1,41 +1,31 @@
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-
-interface HealthResponse {
-  status: string;
-  application: string;
-}
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { AuthService } from './core/auth.service';
+import { apiErrorMessage } from './core/api.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
 export class App {
-  private readonly http = inject(HttpClient);
+  readonly auth = inject(AuthService);
+  readonly leaving = signal(false);
+  readonly logoutError = signal('');
+  private readonly router = inject(Router);
 
-  readonly connection = signal<'loading' | 'ok' | 'error'>('loading');
-  readonly errorMessage = signal('');
+  async logout(): Promise<void> {
+    this.leaving.set(true);
+    this.logoutError.set('');
 
-  constructor() {
-    this.http.get<HealthResponse>('/api/v1/health').subscribe({
-      next: (response) => {
-        if (response.status === 'ok' &&
-            response.application === 'Orna Rentals') {
-          this.connection.set('ok');
-        } else {
-          this.errorMessage.set('A backend váratlan választ adott.');
-          this.connection.set('error');
-        }
-      },
-      error: (error: HttpErrorResponse) => {
-        this.errorMessage.set(
-          `Az API nem érhető el (HTTP ${error.status}). Ellenőrizd a Laravel szervert.`
-        );
-        this.connection.set('error');
-      },
-    });
+    try {
+      await this.auth.logout();
+      await this.router.navigateByUrl('/');
+    } catch (error) {
+      this.logoutError.set(apiErrorMessage(error));
+    } finally {
+      this.leaving.set(false);
+    }
   }
 }
