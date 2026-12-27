@@ -25,13 +25,22 @@ class PlantController extends Controller
         return response()->json($plant->load('category'));
     }
 
+    public function getAdminPlants(): JsonResponse
+    {
+        $plants = Plant::with('category')
+            ->orderBy('name')
+            ->get();
+
+        return response()->json($plants);
+    }
+
     public function createPlant(Request $request): JsonResponse
     {
         $data = $request->validate([
             'plant_category_id' => ['required', 'integer', 'exists:plant_categories,id'],
-            'name' => ['required', 'string', 'max:255'],
+            'name' => ['required', 'string', 'max:150'],
             'description' => ['nullable', 'string'],
-            'daily_price' => ['required', 'numeric', 'min:0'],
+            'daily_price' => ['required', 'numeric', 'min:0', 'max:99999999.99', 'decimal:0,2'],
             'stock_quantity' => ['required', 'integer', 'min:0'],
             'image_path' => ['nullable', 'string', 'max:255'],
             'is_active' => ['sometimes', 'boolean'],
@@ -46,9 +55,9 @@ class PlantController extends Controller
     {
         $data = $request->validate([
             'plant_category_id' => ['sometimes', 'required', 'integer', 'exists:plant_categories,id'],
-            'name' => ['sometimes', 'required', 'string', 'max:255'],
+            'name' => ['sometimes', 'required', 'string', 'max:150'],
             'description' => ['sometimes', 'nullable', 'string'],
-            'daily_price' => ['sometimes', 'required', 'numeric', 'min:0'],
+            'daily_price' => ['sometimes', 'required', 'numeric', 'min:0', 'max:99999999.99', 'decimal:0,2'],
             'stock_quantity' => ['sometimes', 'required', 'integer', 'min:0'],
             'image_path' => ['sometimes', 'nullable', 'string', 'max:255'],
             'is_active' => ['sometimes', 'boolean'],

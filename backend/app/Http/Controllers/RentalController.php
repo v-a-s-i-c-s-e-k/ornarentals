@@ -41,7 +41,7 @@ class RentalController extends Controller
             'plant_id' => ['required', 'integer', 'exists:plants,id'],
             'quantity' => ['required', 'integer', 'min:1'],
             'start_date' => ['required', 'date', 'after_or_equal:today'],
-            'end_date' => ['required', 'date', 'after_or_equal:start_date'],
+            'end_date' => ['required', 'date', 'after:start_date'],
             'notes' => ['nullable', 'string', 'max:1000'],
         ]);
 
@@ -79,7 +79,7 @@ class RentalController extends Controller
         });
 
         return response()->json(
-            $rental->load('rentalItems.plant'),
+            $rental->fresh()->load('rentalItems.plant'),
             201
         );
     }
@@ -99,7 +99,6 @@ class RentalController extends Controller
 
             $items = $rental->rentalItems()
                 ->orderBy('plant_id')
-                ->lockForUpdate()
                 ->get();
 
             if ($items->isEmpty()) {
@@ -122,11 +121,9 @@ class RentalController extends Controller
                 $reservedQuantity = RentalItem::where('plant_id', $plant->id)
                     ->whereHas('rental', function ($query) use ($rental) {
                         $query->whereIn('status', ['approved', 'active'])
-                            ->whereDate('start_date', '<=', $rental->end_date)
-                            ->whereDate('end_date', '>=', $rental->start_date);
+                            ->whereDate('start_date', '<', $rental->end_date)
+                            ->whereDate('end_date', '>', $rental->start_date);
                     })
-                    ->lockForUpdate()
-                    ->get()
                     ->sum('quantity');
 
                 if ($reservedQuantity + $item->quantity > $plant->stock_quantity) {
@@ -144,6 +141,77 @@ class RentalController extends Controller
 
         return response()->json(
             $rental->load('user:id,name', 'rentalItems.plant')
+        );
+    }
+
+    public function updateRentalStatus(Request $request, Rental $rental): JsonResponse
+    {
+        $data = $request->validate([
+            'status' => ['required', 'in:active,completed,cancelled'],
+        ]);
+
+        $allowedTransitions = [
+            'requested' => ['cancelled'],
+            'approved' => ['active', 'cancelled'],
+            'active' => ['completed'],
+        ];
+
+        $rental = DB::transaction(function () use ($rental, $data, $allowedTransitions) {
+            $rental = Rental::whereKey($rental->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            $allowed = $allowedTransitions[$rental->status] ?? [];
+
+            if (!in_array($data['status'], $allowed, true)) {
+                throw ValidationException::withMessages([
+                    'status' => 'Ez az állapotváltás nem engedélyezett.',
+                ]);
+            }
+
+            $rental->status = $data['status'];
+            $rental->save();
+
+            return $rental;
+        });
+
+        return response()->json(
+            $rental->load('user:id,name', 'rentalItems.plant')
+        );
+    }
+
+    public function cancelRental(Request $request, Rental $rental): JsonResponse
+    {
+        $rental = DB::transaction(function () use ($request, $rental) {
+            $rental = $request->user()
+                ->rentals()
+                ->whereKey($rental->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if (!in_array($rental->status, ['requested', 'approved'], true)) {
+                throw ValidationException::withMessages([
+                    'status' => 'Ez a bérlés már nem mondható le.',
+                ]);
+            }
+
+            if (
+                $rental->status === 'approved'
+                && $rental->start_date->lessThanOrEqualTo(today())
+            ) {
+                throw ValidationException::withMessages([
+                    'status' => 'A megkezdődött időszakhoz tartozó bérlést csak munkatárs kezelheti.',
+                ]);
+            }
+
+            $rental->status = 'cancelled';
+            $rental->save();
+
+            return $rental;
+        });
+
+        return response()->json(
+            $rental->load('rentalItems.plant')
         );
     }
 }
