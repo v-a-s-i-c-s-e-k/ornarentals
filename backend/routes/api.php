@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PlantCategoryController;
 use App\Http\Controllers\PlantController;
+use App\Http\Controllers\RentalController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/v1/health', function () {
@@ -41,6 +42,26 @@ Route::patch('/v1/plants/{plant}', [
     PlantController::class,
     'updatePlant',
 ])->middleware(['auth:sanctum', 'role:admin']);
+
+Route::get('/v1/rentals', [
+    RentalController::class,
+    'getRentals',
+])->middleware('auth:sanctum');
+
+Route::post('/v1/rentals', [
+    RentalController::class,
+    'createRental',
+])->middleware(['auth:sanctum', 'role:customer']);
+
+Route::get('/v1/staff/rentals', [
+    RentalController::class,
+    'getStaffRentals',
+])->middleware(['auth:sanctum', 'role:admin,associate']);
+
+Route::patch('/v1/staff/rentals/{rental}/approve', [
+    RentalController::class,
+    'approveRental',
+])->middleware(['auth:sanctum', 'role:admin,associate']);
 
 Route::post('/v1/login', [
     AuthController::class,
