@@ -7,7 +7,6 @@ use App\Http\Controllers\RentalController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-// Állapotellenőrzés
 Route::get('/v1/health', function () {
     return response()->json([
         'status' => 'ok',
@@ -63,6 +62,11 @@ Route::get('/v1/plants/{plant}', [
     'getPlant',
 ]);
 
+Route::get('/v1/plants/{plant}/availability', [
+    PlantController::class,
+    'getPlantAvailability',
+]);
+
 Route::get('/v1/admin/plants', [
     PlantController::class,
     'getAdminPlants',
@@ -76,6 +80,16 @@ Route::post('/v1/plants', [
 Route::patch('/v1/plants/{plant}', [
     PlantController::class,
     'updatePlant',
+])->middleware(['auth:sanctum', 'role:admin']);
+
+Route::post('/v1/admin/plants/{plant}/image', [
+    PlantController::class,
+    'uploadPlantImage',
+])->middleware(['auth:sanctum', 'role:admin']);
+
+Route::delete('/v1/admin/plants/{plant}/image', [
+    PlantController::class,
+    'deletePlantImage',
 ])->middleware(['auth:sanctum', 'role:admin']);
 
 // Ügyfél bérlései

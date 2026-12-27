@@ -26,7 +26,7 @@ class RentalController extends Controller
     public function getStaffRentals(): JsonResponse
     {
         $rentals = Rental::with([
-            'user:id,name',
+            'user:id,name,email',
             'rentalItems.plant',
         ])
             ->orderByDesc('id')
@@ -39,27 +39,32 @@ class RentalController extends Controller
     {
         $data = $request->validate([
             'plant_id' => ['required', 'integer', 'exists:plants,id'],
-            'quantity' => ['required', 'integer', 'min:1'],
+            'quantity' => ['required', 'integer', 'min:1', 'max:4294967295'],
             'start_date' => ['required', 'date', 'after_or_equal:today'],
             'end_date' => ['required', 'date', 'after:start_date'],
             'notes' => ['nullable', 'string', 'max:1000'],
         ]);
 
-        $plant = Plant::findOrFail($data['plant_id']);
+        $rental = DB::transaction(function () use ($request, $data) {
+            $plant = Plant::whereKey($data['plant_id'])
+                ->lockForUpdate()
+                ->firstOrFail();
 
-        if (!$plant->is_active) {
-            throw ValidationException::withMessages([
-                'plant_id' => 'A kiválasztott növény nem bérelhető.',
-            ]);
-        }
+            if (!$plant->is_active) {
+                throw ValidationException::withMessages([
+                    'plant_id' => 'A kiválasztott növény nem bérelhető.',
+                ]);
+            }
 
-        if ($data['quantity'] > $plant->stock_quantity) {
-            throw ValidationException::withMessages([
-                'quantity' => 'Nincs elegendő növény készleten.',
-            ]);
-        }
+            if ($data['quantity'] > $plant->getAvailableQuantity(
+                $data['start_date'],
+                $data['end_date']
+            )) {
+                throw ValidationException::withMessages([
+                    'quantity' => 'Nincs elegendő szabad készlet a megadott időszakban.',
+                ]);
+            }
 
-        $rental = DB::transaction(function () use ($request, $data, $plant) {
             $rental = $request->user()->rentals()->create([
                 'start_date' => $data['start_date'],
                 'end_date' => $data['end_date'],
@@ -79,7 +84,7 @@ class RentalController extends Controller
         });
 
         return response()->json(
-            $rental->fresh()->load('rentalItems.plant'),
+            $rental->load('rentalItems.plant'),
             201
         );
     }
@@ -118,15 +123,10 @@ class RentalController extends Controller
                     ]);
                 }
 
-                $reservedQuantity = RentalItem::where('plant_id', $plant->id)
-                    ->whereHas('rental', function ($query) use ($rental) {
-                        $query->whereIn('status', ['approved', 'active'])
-                            ->whereDate('start_date', '<', $rental->end_date)
-                            ->whereDate('end_date', '>', $rental->start_date);
-                    })
-                    ->sum('quantity');
-
-                if ($reservedQuantity + $item->quantity > $plant->stock_quantity) {
+                if ($item->quantity > $plant->getAvailableQuantity(
+                    $rental->start_date->toDateString(),
+                    $rental->end_date->toDateString()
+                )) {
                     throw ValidationException::withMessages([
                         'quantity' => 'Nincs elegendő szabad készlet a megadott időszakban.',
                     ]);
@@ -140,7 +140,7 @@ class RentalController extends Controller
         });
 
         return response()->json(
-            $rental->load('user:id,name', 'rentalItems.plant')
+            $rental->load('user:id,name,email', 'rentalItems.plant')
         );
     }
 
@@ -176,7 +176,7 @@ class RentalController extends Controller
         });
 
         return response()->json(
-            $rental->load('user:id,name', 'rentalItems.plant')
+            $rental->load('user:id,name,email', 'rentalItems.plant')
         );
     }
 
