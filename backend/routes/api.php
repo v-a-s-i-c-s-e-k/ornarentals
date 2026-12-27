@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PlantCategoryController;
+use App\Http\Controllers\PlantController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/v1/health', function () {
@@ -19,6 +20,21 @@ Route::get('/v1/plant-categories', [
 Route::post('/v1/plant-categories', [
     PlantCategoryController::class,
     'createPlantCategory',
+])->middleware(['auth:sanctum', 'role:admin']);
+
+Route::get('/v1/plants', [
+    PlantController::class,
+    'getPlants',
+]);
+
+Route::post('/v1/plants', [
+    PlantController::class,
+    'createPlant',
+])->middleware(['auth:sanctum', 'role:admin']);
+
+Route::patch('/v1/plants/{plant}', [
+    PlantController::class,
+    'updatePlant',
 ])->middleware(['auth:sanctum', 'role:admin']);
 
 Route::post('/v1/login', [
