@@ -84,7 +84,7 @@ class RentalController extends Controller
         });
 
         return response()->json(
-            $rental->load('rentalItems.plant'),
+            $rental->fresh()->load('rentalItems.plant'),
             201
         );
     }
