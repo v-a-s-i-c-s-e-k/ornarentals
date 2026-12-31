@@ -60,7 +60,19 @@ export class LoginPage {
       const safeRedirect = redirect?.startsWith('/') && !redirect.startsWith('//')
         ? redirect
         : '/';
-      await this.router.navigateByUrl(user.role === 'customer' ? safeRedirect : '/');
+
+      let destination = safeRedirect;
+      if (user.role === 'admin') {
+        destination = safeRedirect.startsWith('/admin/') || safeRedirect.startsWith('/staff/')
+          ? safeRedirect : '/admin/plants';
+      } else if (user.role === 'associate') {
+        destination = safeRedirect.startsWith('/staff/')
+          ? safeRedirect : '/staff/rentals';
+      } else if (safeRedirect.startsWith('/admin/') || safeRedirect.startsWith('/staff/')) {
+        destination = '/';
+      }
+
+      await this.router.navigateByUrl(destination);
     } catch (error) {
       this.error.set(apiErrorMessage(error));
     } finally {

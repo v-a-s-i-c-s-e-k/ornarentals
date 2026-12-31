@@ -7,8 +7,19 @@
 
     <nav class="main-navigation" aria-label="Fő navigáció">
       <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Növények</a>
+
       @if (auth.user()?.role === 'customer') {
         <a routerLink="/rentals" routerLinkActive="active">Bérléseim</a>
+      }
+
+      @if (auth.user()?.role === 'admin' || auth.user()?.role === 'associate') {
+        <a routerLink="/staff/rentals" routerLinkActive="active">Bérléskezelés</a>
+      }
+
+      @if (auth.user()?.role === 'admin') {
+        <a routerLink="/admin/plants" routerLinkActive="active">Növénykezelés</a>
+        <a routerLink="/admin/categories" routerLinkActive="active">Kategóriák</a>
+        <a routerLink="/admin/users" routerLinkActive="active">Felhasználók</a>
       }
 
       @if (auth.loading()) {
@@ -16,7 +27,7 @@
       } @else if (auth.user(); as user) {
         <span class="nav-info user-name">{{ user.name }}</span>
         <button type="button" class="nav-logout" (click)="logout()" [disabled]="leaving()">
-          Kijelentkezés
+          {{ leaving() ? 'Kilépés…' : 'Kijelentkezés' }}
         </button>
       } @else {
         <a routerLink="/login" routerLinkActive="active">Belépés</a>
