@@ -1,74 +1,162 @@
-# Orna Rentals – Nagyméretű trópusi bemutatókatalógus
+# Orna Rentals – Növénykatalógus
 
-## Koncepció
+## 1. Katalóguskoncepció
 
-Az Orna Rentals látványos **nagy trópusi növényeket és beltéri fákat** kínál bérlésre, reprezentatív irodák, recepciók, rendezvények és más, nagy belmagasságú belső terek számára.
+Az Orna Rentals nagyméretű trópusi növények, beltéri fák és pálmák időszakos bérlését szemléltető bemutatókatalógust tartalmaz. A kínálat reprezentatív irodákhoz, recepciókhoz, rendezvényhelyszínekhez és nagy belmagasságú átriumokhoz igazodik. Az alapnövények mellett három, megközelítőleg 7–8 méteres óriáspálma szerepel benne.
 
-A bemutatókatalógus minden növénye **nagyméretű dekoratív kaspóval együtt** bérelhető. A kaspó a napi növénybérleti díj részét képezi. A szállítás, helyszíni beállítás és visszaszállítás **külön egyeztetendő**, ezek díja nincs benne a napi árban.
+A napi bérleti díj a növényt és a dekoratív kaspót tartalmazza. A szállítás, helyszíni beállítás és visszaszállítás külön egyeztetendő, és nem része a napi árnak. Az alkalmazás az online bérlési igényt rögzíti; nem tartalmaz külön szállítási vagy elhelyezési adatmodellt és űrlapot.
 
-**Fontos korlát:** az alkalmazás jelenlegi adatmodellje még nem tárol külön kiszállítási címet, szállítási díjat vagy kiszállítási idősávot. Az online felület bérlési igényt rögzít; a szállítási feltételeket egyelőre külön kell egyeztetni. Ezt a leírásban is jelezzük.
+A növények valóban létező fajokhoz kapcsolódnak, azonban a katalógusban szereplő méretek, árak és darabszámok **bemutatóadatok**, nem igazolt piaci árak, valós készletek vagy garantáltan beszerezhető példányok. Az alábbi táblázatok a forráskódban rögzített alapértékeket mutatják. A tényleges helyi adatbázisban az adminisztrátor által módosított adatok eltérhetnek.
 
-## Kategóriák és növények
+## 2. Kategóriák és növények
 
-Az alábbi összegek és darabszámok **bemutatóadatok**, nem ellenőrzött piaci árak vagy valós raktárkészlet. A méretek a tervezett kiszállításkori példányokra vonatkozó, tájékoztató jellegű tartományok, nem az adott faj természetes maximális méretei.
+A teljes bemutatókatalógus 3 kategóriából és 15 növényből áll. Az eredeti 12 növény és az új három óriáspálma ugyanazon katalógus részei; az óriáspálmák a **Nagyméretű beltéri pálmák** kategóriába tartoznak.
 
-| Kategória | Növény | Magasság kaspóval | Kaspó átmérője | Napi bérleti ár | Készlet |
-|---|---|---:|---:|---:|---:|
-| Beltéri fák és törzses növények | Lantlevelű fikusz (*Ficus lyrata*) | 200–300 cm | 60–80 cm | 6 900 Ft | 3 |
-| Óriás levelű trópusi növények | Óriás papagájvirág (*Strelitzia nicolai*) | 200–350 cm | 60–90 cm | 7 900 Ft | 3 |
-| Nagyméretű beltéri pálmák | Kentiapálma (*Howea forsteriana*) | 180–280 cm | 60–80 cm | 6 900 Ft | 4 |
-| Nagyméretű beltéri pálmák | Arekapálma (*Dypsis lutescens*) | 180–250 cm | 60–80 cm | 5 900 Ft | 5 |
-| Óriás levelű trópusi növények | Könnyezőpálma (*Monstera deliciosa*) | 150–250 cm | 60–80 cm | 5 900 Ft | 4 |
-| Beltéri fák és törzses növények | Szobafikusz (*Ficus elastica*) | 180–280 cm | 60–80 cm | 5 500 Ft | 4 |
-| Beltéri fák és törzses növények | Csüngő fikusz (*Ficus benjamina*) | 200–300 cm | 60–90 cm | 6 900 Ft | 3 |
-| Beltéri fák és törzses növények | Szerencsefa (*Pachira aquatica*) | 180–280 cm | 60–80 cm | 6 100 Ft | 3 |
-| Óriás levelű trópusi növények | Utazók pálmája (*Ravenala madagascariensis*) | 250–400 cm | 70–100 cm | 10 900 Ft | 2 |
-| Nagyméretű beltéri pálmák | Halfarokpálma (*Caryota mitis*) | 200–300 cm | 60–80 cm | 7 900 Ft | 2 |
-| Óriás levelű trópusi növények | Banánfa (*Musa acuminata*) | 200–350 cm | 70–100 cm | 8 500 Ft | 2 |
-| Beltéri fák és törzses növények | Sárkányfa (*Dracaena marginata*) | 200–300 cm | 60–80 cm | 5 700 Ft | 4 |
+### Beltéri fák és törzses növények – 5 növény
 
-Az utazók pálmája, a banánfa és a halfarokpálma különösen érzékeny fajok: világos, fűtött és kellően tágas elhelyezést igényelnek. Bérlésük előtt a helyszín alkalmasságát célszerű egyeztetni. Az óriási példányok be- és kiszállítása megfelelő ajtó- és liftméretet, valamint szakértői mozgatást igényelhet.
+| Növény | Magasság kaspóval | Kaspóátmérő | Napi díj | Készlet |
+| --- | ---: | ---: | ---: | ---: |
+| Lantlevelű fikusz (*Ficus lyrata*) | 200–300 cm | 60–80 cm | 6 900 Ft | 3 |
+| Szobafikusz (*Ficus elastica*) | 180–280 cm | 60–80 cm | 5 500 Ft | 4 |
+| Csüngő fikusz (*Ficus benjamina*) | 200–300 cm | 60–90 cm | 6 900 Ft | 3 |
+| Szerencsefa (*Pachira aquatica*) | 180–280 cm | 60–80 cm | 6 100 Ft | 3 |
+| Sárkányfa (*Dracaena marginata*) | 200–300 cm | 60–80 cm | 5 700 Ft | 4 |
 
-## Képek
+### Óriás levelű trópusi növények – 4 növény
 
-A `backend/database/seeders/images` mappában **12 külön JPG-fájl** található. A képek saját készítésű, **MI-vel generált, fotóhatású illusztrációk**; a fajok léteznek, de a képek nem az adott raktári növényegyedeket ábrázolják. Minden kép a teljes nagyméretű növényt és a dekoratív kaspót mutatja, hozzávetőleges méretjelöléssel.
+| Növény | Magasság kaspóval | Kaspóátmérő | Napi díj | Készlet |
+| --- | ---: | ---: | ---: | ---: |
+| Óriás papagájvirág (*Strelitzia nicolai*) | 200–350 cm | 60–90 cm | 7 900 Ft | 3 |
+| Könnyezőpálma (*Monstera deliciosa*) | 150–250 cm | 60–80 cm | 5 900 Ft | 4 |
+| Utazók pálmája (*Ravenala madagascariensis*) | 250–400 cm | 70–100 cm | 10 900 Ft | 2 |
+| Banánfa (*Musa acuminata*) | 200–350 cm | 70–100 cm | 8 500 Ft | 2 |
 
-A feltöltő a képeket a `backend/storage/app/public/plants/catalog/tropical-2026` mappába másolja. A böngészős eléréshez szükséges: `php artisan storage:link`.
+### Nagyméretű beltéri pálmák – 6 növény
 
-## Biztonságos adatbázis-rendezés
+| Növény | Magasság kaspóval | Kaspóátmérő | Napi díj | Készlet |
+| --- | ---: | ---: | ---: | ---: |
+| Kentiapálma (*Howea forsteriana*) | 180–280 cm | 60–80 cm | 6 900 Ft | 4 |
+| Arekapálma (*Dypsis lutescens*) | 180–250 cm | 60–80 cm | 5 900 Ft | 5 |
+| Halfarokpálma (*Caryota mitis*) | 200–300 cm | 60–80 cm | 7 900 Ft | 2 |
+| Óriás kentiapálma (*Howea forsteriana*) | 700–800 cm | 110–140 cm | 44 900 Ft | 1 |
+| Alexandra-királypálma (*Archontophoenix alexandrae*) | 720–820 cm | 120–160 cm | 55 900 Ft | 1 |
+| Óriás kínai legyezőpálma (*Livistona chinensis*) | 680–800 cm | 110–150 cm | 48 900 Ft | 1 |
 
-A törlés **csak** akkor történhet meg, ha a Laravel környezet `local`, a kapcsolat MariaDB/MySQL és az adatbázis neve `orna_rentals_dev`.
+A két kentiapálma különböző bemutatókatalógus-tételként szerepel azonos fajjal, eltérő méret-, ár- és készletadatokkal. A méretek a kaspóval együtt értendő, becsült kiszállításkori mérettartományok. A három óriáspálma kivételes méretű, különleges elhelyezést igénylő példányokat szemléltet; a tényleges alkalmasságot és szállíthatóságot egyedileg kell egyeztetni. Ezek nem az adott fajokra vonatkozó, általánosan garantált beltéri méretek.
 
-1. A fájloknak a projekt gyökerébe történő kicsomagolása után lépj a `backend` mappába.
-2. Futtasd az előnézetet, amely semmit nem módosít:
+## 3. A katalógus adatmodellje és megjelenése
 
-   ```powershell
-   php artisan orna:demo-catalog
-   ```
+A kategóriák a `plant_categories`, a növényadatok a `plants` táblába kerülnek. A növények alapadatai: kategória, név, leírás, napi ár, készlet, képhivatkozás és aktív állapot. A magyar és latin név közös `name` mezőben, a magasság és a kaspóátmérő a `description` szövegében található.
 
-3. **Ellenőrizd a törlendő rekordok számát**. A parancs az összes bérlést, bérlési tételt, növényt és kategóriát törli; az összes `customer` fiókot és a `munkatars@orna.test` kivételével az `@orna.test` című munkatársi tesztfiókokat is törli. Az adminisztrátori fiókok és a kiemelt munkatársi fiók megmaradnak.
-4. A törlés előtt a parancs egy privát JSON-adatmentést készít a `backend/storage/app/private/backups` mappába. **Ez nem teljes SQL-mentés**; ha fontos a teljes visszaállíthatóság, készíts külön MariaDB SQL-dumpot is.
-5. A végleges, megerősítést kérő feltöltés:
+A bemutatóadatoknál követett szövegminta:
 
-   ```powershell
-   php artisan orna:demo-catalog --apply
-   php artisan storage:link
-   ```
+```text
+Név: Óriás kentiapálma (Howea forsteriana)
+Becsült kiszállításkori magasság kaspóval együtt: 700–800 cm.
+Nagyméretű dekoratív kaspó: kb. 110–140 cm átmérő.
+```
 
-6. Ellenőrzés:
+Az Angular katalóguskomponens e szövegmintákból jeleníti meg külön a növény magyar és latin nevét, a métertartományt és a kaspóátmérőt. A kártyán a rövid ismertető és a napi díj látható; a teljes leírás a növényadatlapra kerül. Az adminisztrátori szerkesztőben nincs külön méretmező, ezért a bemutatóadatok egységes megjelenítéséhez célszerű megőrizni a leírás ismert formátumát.
 
-   ```powershell
-   php artisan test
-   php artisan tinker --execute="dump(['categories' => \App\Models\PlantCategory::count(), 'plants' => \App\Models\Plant::count(), 'with_images' => \App\Models\Plant::whereNotNull('image_path')->count(), 'rentals' => \App\Models\Rental::count()]);"
-   ```
+A katalógus nyilvános listájába csak aktív növények kerülnek. A szabad készlet egy adott időszakra számított érték, amelyet az API a jóváhagyott és aktív bérlések figyelembevételével határoz meg.
 
-Elvárt eredmény a tisztítás után: **3 kategória, 12 növény, 12 képpel, 0 bérlés**.
+## 4. Képfájlok
 
-**Ne futtasd újra a `--apply` parancsot, ha időközben már új, megtartandó bérlések jöttek létre!** A `php artisan db:seed` csak a katalógus rekordjait frissíti, de nem törli a régi üzleti adatokat.
+A forrásképek a `backend/database/seeders/images/` mappában találhatók. Összesen 15 JPG-fájl van: 12 alapnövénykép a mappa gyökerében és 3 óriáspálmakép a `giant-palms/` almappában.
 
-A privát biztonsági mentés tartalmazhat jelszóhasheket és felhasználói adatokat: ne tedd nyilvánossá és ne töltsd fel a GitHubra.
+| Növény | Forrásfájl az `images/` mappában |
+| --- | --- |
+| Lantlevelű fikusz | `ficus-lyrata.jpg` |
+| Óriás papagájvirág | `strelitzia-nicolai.jpg` |
+| Kentiapálma | `howea-forsteriana.jpg` |
+| Arekapálma | `dypsis-lutescens.jpg` |
+| Könnyezőpálma | `monstera-deliciosa.jpg` |
+| Szobafikusz | `ficus-elastica.jpg` |
+| Csüngő fikusz | `ficus-benjamina.jpg` |
+| Szerencsefa | `pachira-aquatica.jpg` |
+| Utazók pálmája | `ravenala-madagascariensis.jpg` |
+| Halfarokpálma | `caryota-mitis.jpg` |
+| Banánfa | `musa-acuminata.jpg` |
+| Sárkányfa | `dracaena-marginata.jpg` |
+| Óriás kentiapálma | `giant-palms/orias-howea-forsteriana.jpg` |
+| Alexandra-királypálma | `giant-palms/archontophoenix-alexandrae.jpg` |
+| Óriás kínai legyezőpálma | `giant-palms/orias-livistona-chinensis.jpg` |
 
-## Kertészeti tájékozódási források
+A képek MI-vel generált, fotóhatású illusztrációk, nem valódi raktári növényegyedekről készült fényképek. A képeken nincs ráégetett szöveges felirat. A megjelenítés célja a teljes növény és kaspó láthatósága. Az Angular katalógus egységes kártyaméreteket és levágás nélküli `object-fit: contain` képméretezést alkalmaz.
+
+A forrásképek a Gitben találhatók; az alkalmazás futás közben használt képei a Laravel `public` storage diskre kerülnek. A katalógusfeltöltés módjától függően a `backend/storage/app/public/` alatti következő mappák használatosak:
+
+| Relatív mappa | Rendeltetés |
+| --- | --- |
+| `plants/catalog/tropical-2026/` | A 12 alapnövény képei az `OrnaCatalogSeeder` futtatása után. |
+| `plants/catalog/tropical-clean-v3/` | Az alapnövények frissített képhivatkozásai a képfrissítő parancs használata után. |
+| `plants/catalog/giant-palms-v1/` | A három óriáspálma képei. |
+
+A képek nyilvános eléréséhez a `php artisan storage:link` parancs által létrehozott hivatkozás és a helyes `APP_URL` szükséges. A helyi tároló mappáit nem kell feltölteni a GitHubra.
+
+## 5. Katalógus feltöltése és karbantartása
+
+### 5.1. Új, üres fejlesztői katalógus
+
+A következő parancsok a már telepített, helyi `orna_rentals_dev` adatbázissal, a `backend` mappából futtathatók. Nem szükséges alkalmazni őket azon a gépen, ahol a teljes katalógus már működik.
+
+```powershell
+php artisan migrate
+php artisan storage:link
+php artisan db:seed
+php artisan orna:add-giant-palms
+php artisan orna:add-giant-palms --apply
+```
+
+A `DatabaseSeeder` az `OrnaCatalogSeeder` osztályt hívja, amely három kategóriát és 12 növényt tölt be, és a megfelelő képeket a nyilvános tárolóba másolja. Felhasználókat nem hoz létre. Az `orna:add-giant-palms` parancs a már meglévő pálmakategóriához rendeli a három további növényt, amennyiben még hiányoznak. Az `--apply` művelet megerősítést kér.
+
+Üres katalóguson a két betöltési lépés együtt 3 kategóriát, 15 növényt és 15 képet eredményez. Az alapadatok betöltése önmagában csak 12 növényt hoz létre; az óriáspálmákhoz a külön hozzáadó parancs is szükséges.
+
+Az `OrnaCatalogSeeder` az alapnövényeket név szerint `updateOrCreate` művelettel kezeli. Már használatban lévő katalógusnál újrafuttatása az alapértelmezett árakat, készletadatokat, leírásokat, képhivatkozásokat és aktív állapotokat visszaállíthatja. Ezért a `db:seed` nem tekintendő automatikus, rendszeres karbantartási parancsnak.
+
+### 5.2. Óriáspálmák hozzáadása meglévő katalógushoz
+
+```powershell
+php artisan orna:add-giant-palms
+```
+
+Az előnézet megmutatja, melyik növény hiányzik. Ha szükséges a felvétel:
+
+```powershell
+php artisan orna:add-giant-palms --apply
+```
+
+A parancs csak helyi környezetben, az `orna_rentals_dev` MariaDB/MySQL-adatbázison használható, és megköveteli a meglévő **Nagyméretű beltéri pálmák** kategóriát. Nem törli vagy írja felül a meglévő növényeket, felhasználókat, bérléseket és árakat. A már létező óriáspálmákat név alapján felismeri; ha mindhárom megtalálható, nincs teendő.
+
+### 5.3. Az alapnövények képeinek cseréje
+
+A képfrissítő parancs az eredeti 12 alapnövényhez tartozó képfájlokat és képhivatkozásokat kezeli. Ellenőrzi a megadott adatbázis nevét, a 12 ismert növénynevet és a forrásképek meglétét.
+
+```powershell
+php artisan orna:refresh-catalog-images
+```
+
+Ha valóban képfrissítés szükséges:
+
+```powershell
+php artisan orna:refresh-catalog-images --apply
+```
+
+A művelet megerősítést kér, nem töröl bérléseket és nem módosítja az árakat vagy készleteket. Nem érinti a három óriáspálma képeit. Egy új katalógus betöltésekor a seeder már az aktuális forrásképeket használja, ezért a képfrissítő parancs külön futtatása nem feltétlenül szükséges.
+
+### 5.4. Korábbi tesztadatok rendezése – törlő művelet
+
+A `PrepareDemoCatalog` parancs (`orna:demo-catalog`) a korábbi fejlesztési adatállomány egyszeri lecserélésére készült. Nem része a normál telepítési vagy karbantartási folyamatnak.
+
+A kapcsoló nélküli futtatás csak előnézet. A `--apply` kapcsolóval indított és megerősített művelet törli az összes bérlést, bérlési tételt, növényt és növénykategóriát, az ügyfélfiókokat, valamint a `munkatars@orna.test` kivételével az `@orna.test` című munkatársi tesztfiókokat. Az adminisztrátorokat, a megnevezett munkatársat és a más végződésű munkatársi fiókokat megőrzi. Futtatásához helyi `orna_rentals_dev` MariaDB/MySQL-adatbázis és meglévő adminisztrátor szükséges.
+
+A művelet privát JSON-adatmentést készít a `backend/storage/app/private/backups/` mappába, majd csak a 12 alapnövényt tölti vissza. Ez nem teljes SQL-mentés, és nem állítja vissza automatikusan a három óriáspálmát. A mentés személyes adatokat és jelszóhasheket is tartalmazhat; nem kerülhet a GitHubra.
+
+**Már működő, megtartandó adatokat tartalmazó katalóguson ne futtasd újra az `orna:demo-catalog --apply` parancsot.** Az aktuális katalógus és a létrejött bérlések megőrzése elsődleges.
+
+## 6. Tájékozódási források
+
+A korábbi katalógusdokumentációban szereplő botanikai tájékozódási források:
 
 - Royal Horticultural Society: <https://www.rhs.org.uk/plants/7207/ficus-lyrata/details>
 - RHS: <https://www.rhs.org.uk/plants/82161/strelitzia-nicolai/details>
@@ -77,4 +165,4 @@ A privát biztonsági mentés tartalmazhat jelszóhasheket és felhasználói ad
 - RHS: <https://www.rhs.org.uk/plants/75193/caryota-mitis/details>
 - RHS: <https://www.rhs.org.uk/plants/banana>
 
-A források botanikai ismeretekhez és tartási igényekhez szolgálnak támpontként. A bemutatókatalógus méret-, ár- és készletadatait a projekt szemléltetési céljára állítottuk össze.
+A hivatkozások a fajokkal kapcsolatos tájékozódást szolgálják; a dokumentáció aktualizálásakor nem történt új kertészeti forrásellenőrzés. A táblázatok méret-, ár- és készletadatainak forrása a projekt `OrnaCatalogSeeder.php` és `AddGiantPalms.php` fájlja.
