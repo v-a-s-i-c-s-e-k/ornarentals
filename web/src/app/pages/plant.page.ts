@@ -40,17 +40,18 @@ function localDate(daysFromToday = 0): string {
             </div>
             <span class="eyebrow">{{ item.category?.name || 'Dísznövény' }}</span>
             <h1>{{ item.name }}</h1>
-            <p class="detail-description">{{ item.description || 'Élő dísznövény, amely új hangulatot teremt a térben.' }}</p>
+            <p class="detail-description">{{ item.description || 'Nagyméretű trópusi növény dekoratív kaspóval együtt.' }}</p>
             <div class="detail-facts">
               <div><span>Napi bérleti díj</span><strong>{{ formatPrice(item.daily_price) }}</strong></div>
               <div><span>Teljes készlet</span><strong>{{ item.stock_quantity }} db</strong></div>
+              <div><span>Bérlés része</span><strong>Növény + kaspó</strong></div>
             </div>
           </div>
 
           <aside class="booking-panel" aria-labelledby="booking-heading">
             <span class="eyebrow">Foglalás</span>
             <h2 id="booking-heading">Tervezd meg a bérlést</h2>
-            <p class="muted">Válaszd ki az időszakot és a mennyiséget.</p>
+            <p class="muted">Válaszd ki az időszakot és a mennyiséget. A nagy kaspót is a növénnyel együtt biztosítjuk.</p>
 
             <form (ngSubmit)="book()" #bookingForm="ngForm">
               <div class="form-row">
@@ -73,7 +74,7 @@ function localDate(daysFromToday = 0): string {
               <label class="field">
                 <span>Megjegyzés (nem kötelező)</span>
                 <textarea name="notes" [(ngModel)]="notes" rows="3" maxlength="1000"
-                  placeholder="Például: az irodánkba szeretnénk…"></textarea>
+                  placeholder="Például: a rendezvényhelyszínünk magas belterű…"></textarea>
               </label>
 
               @if (checkingAvailability()) {
@@ -88,10 +89,10 @@ function localDate(daysFromToday = 0): string {
               }
 
               <div class="booking-total">
-                <span>Becsült teljes díj</span>
+                <span>Becsült bérleti díj</span>
                 <strong>{{ formatPrice(estimatedTotal) }}</strong>
               </div>
-              <p class="helper-text">{{ rentalDays }} nap × {{ quantity }} db × napi ár. A visszaadás napja nem fizetendő.</p>
+              <p class="helper-text">{{ rentalDays }} nap × {{ quantity }} db × napi ár. A visszaadás napja nem fizetendő. A kiszállítás és visszaszállítás díja nem része ennek az összegnek; a helyszínt és az időpontokat külön egyeztetjük.</p>
 
               @if (bookingError()) {
                 <div class="alert alert-error" role="alert">{{ bookingError() }}</div>
